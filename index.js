@@ -183,9 +183,12 @@ P1: ${rawP1} | P2: ${rawP2}
             .setStyle(ButtonStyle.Danger)
         );
 
+        // ✅ UPDATED PART (ROLE PING ADDED)
         await thread.send({
           content:
-`🏆 **Match ${round}.${matchNumber}**
+`<@&${EXTRA_ROLE_ID}>
+
+🏆 **Match ${round}.${matchNumber}**
 <@${user1.id}> vs <@${user2.id}>
 
 👨‍💼 Admin: ${adminUser ? `<@${adminUser.id}>` : "Not Assigned"}
@@ -202,7 +205,7 @@ ${matchMessage}`,
       }
 
       roundCounters[round]++;
-      await new Promise(r => setTimeout(r, 100)); // ⚡ fast
+      await new Promise(r => setTimeout(r, 100));
     }
 
     fs.unlinkSync(filePath);
